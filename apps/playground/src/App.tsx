@@ -332,12 +332,128 @@ function LiquidToggle({ checked, onChange, label, className = "" }: { checked: b
   );
 }
 
+const componentLibrary = [
+  {
+    "name": "Button",
+    "description": "A single primary action."
+  },
+  {
+    "name": "Action Button",
+    "description": "A compact icon-led action."
+  },
+  {
+    "name": "Tabs",
+    "description": "Switch between peer views."
+  },
+  {
+    "name": "Badge",
+    "description": "A concise status marker."
+  },
+  {
+    "name": "Slide to Confirm",
+    "description": "Confirm an action with a deliberate slide."
+  },
+  {
+    "name": "Card",
+    "description": "A contained surface for related content."
+  },
+  {
+    "name": "Slider",
+    "description": "Adjust a continuous numeric value."
+  },
+  {
+    "name": "Switch",
+    "description": "Toggle a binary preference."
+  },
+  {
+    "name": "Checkbox",
+    "description": "Select an independent option."
+  },
+  {
+    "name": "Select",
+    "description": "Choose one value from a list."
+  },
+  {
+    "name": "Button Group",
+    "description": "Choose one action from a compact set."
+  },
+  {
+    "name": "Dropdown Menu",
+    "description": "Reveal contextual actions on demand."
+  },
+  {
+    "name": "Popover",
+    "description": "Show lightweight contextual content."
+  },
+  {
+    "name": "Menu",
+    "description": "Present a short list of commands."
+  },
+  {
+    "name": "Search",
+    "description": "Find matching content as you type."
+  },
+  {
+    "name": "Input",
+    "description": "Enter a short text value."
+  },
+  {
+    "name": "Dialog",
+    "description": "Focus attention on a decision."
+  },
+  {
+    "name": "Accordion",
+    "description": "Expand or collapse supporting content."
+  },
+  {
+    "name": "Toast",
+    "description": "Show brief feedback after an event."
+  },
+  {
+    "name": "Date Reel",
+    "description": "Choose a date with a compact control."
+  },
+  {
+    "name": "Sweep",
+    "description": "Reveal a moving highlight across a surface."
+  }
+];
+function ComponentLibrary({ onSelect }: { onSelect: (name: string) => void }) { return <div className="component-library-list"><div className="component-library-intro"><strong>Essential components</strong><p>Each component has one clear purpose. Open one to try its live preview.</p></div>{componentLibrary.map(({ name, description }, index) => <button className="nothing-settings-row" key={name} onClick={() => onSelect(name)}><span className="component-index">{String(index + 1).padStart(2, "0")}</span><span className="nothing-settings-copy"><strong>{name}</strong><small>{description}</small></span><ChevronRight size={19} className="nothing-settings-chevron" /></button>)}</div>; }
+function ComponentPreview({ name }: { name: string }) {
+ const [active,setActive]=useState(false),[value,setValue]=useState(42),[choice,setChoice]=useState("Overview"),[text,setText]=useState(""),[dialog,setDialog]=useState(false),[checked,setChecked]=useState(false),[expanded,setExpanded]=useState(false),[menuOpen,setMenuOpen]=useState(false),[date,setDate]=useState("2026-12-13");
+ const control=(()=>{switch(name){
+ case "Button":return <button className="showcase-primary" onClick={()=>setActive(!active)}>{active?"Completed":"Continue"} <ChevronRight size={16}/></button>;
+ case "Action Button":return <button className="showcase-icon-action" onClick={()=>setActive(!active)}><Check size={19}/><span>{active?"Saved":"Save"}</span></button>;
+ case "Tabs":return <div className="showcase-tabs">{["Overview","Activity","Details"].map(x=><button className={choice===x?"active":""} onClick={()=>setChoice(x)} key={x}>{x}</button>)}</div>;
+ case "Badge":return <div className="showcase-badge-row"><span className="showcase-badge">IN PROGRESS</span><span className="showcase-badge subtle">v0.1.0</span></div>;
+ case "Slide to Confirm":return <label className="showcase-field"><span>Slide to confirm · {value}%</span><input type="range" min="0" max="100" value={value} onChange={e=>setValue(+e.target.value)}/><small>{value>=95?"Confirmed":"Move the slider to continue"}</small></label>;
+ case "Card":return <button className="showcase-card" onClick={()=>setActive(!active)}><span className="showcase-card-mark"><Layers3 size={20}/></span><strong>{active?"Selected card":"Essential Core"}</strong><small>One Core. Infinite Possibilities.</small></button>;
+ case "Slider":return <label className="showcase-field"><span>Brightness <b>{value}%</b></span><input type="range" min="0" max="100" value={value} onChange={e=>setValue(+e.target.value)}/></label>;
+ case "Switch":return <button className={active?"showcase-switch on":"showcase-switch"} onClick={()=>setActive(!active)} role="switch" aria-checked={active}><i/></button>;
+ case "Checkbox":return <label className="showcase-check"><input type="checkbox" checked={checked} onChange={e=>setChecked(e.target.checked)}/> Enable component previews</label>;
+ case "Select":return <label className="showcase-field"><span>Choose a mode</span><select value={choice} onChange={e=>setChoice(e.target.value)}><option>Overview</option><option>Comfort</option><option>Compact</option></select></label>;
+ case "Button Group":return <div className="showcase-tabs">{["Day","Week","Month"].map(x=><button className={choice===x?"active":""} onClick={()=>setChoice(x)} key={x}>{x}</button>)}</div>;
+ case "Dropdown Menu":return <div className="showcase-menu-wrap"><button className="showcase-secondary" onClick={()=>setMenuOpen(!menuOpen)}>More actions <ChevronRight size={15}/></button>{menuOpen&&<div className="showcase-menu"><button onClick={()=>setActive(true)}>Duplicate</button><button onClick={()=>setActive(false)}>Archive</button></div>}</div>;
+ case "Popover":return <div className="showcase-menu-wrap"><button className="showcase-secondary" onClick={()=>setMenuOpen(!menuOpen)}>What is this? <Info size={15}/></button>{menuOpen&&<div className="showcase-popover">A small contextual explanation, shown without leaving the current page.</div>}</div>;
+ case "Menu":return <div className="showcase-menu"><button onClick={()=>setChoice("Profile")}>Profile</button><button onClick={()=>setChoice("Preferences")}>Preferences</button><button onClick={()=>setChoice("Help")}>Help</button><small>Selected: {choice}</small></div>;
+ case "Search":return <label className="showcase-search"><Search size={17}/><input value={text} onChange={e=>setText(e.target.value)} placeholder="Search components"/>{text&&<button onClick={()=>setText("")}>×</button>}</label>;
+ case "Input":return <label className="showcase-field"><span>Display name</span><input value={text} onChange={e=>setText(e.target.value)} placeholder="Enter text"/></label>;
+ case "Dialog":return <><button className="showcase-secondary" onClick={()=>setDialog(true)}>Open dialog</button>{dialog&&<div className="showcase-dialog-backdrop"><div className="showcase-dialog"><strong>Confirm changes?</strong><p>Your preferences will be updated.</p><div><button onClick={()=>setDialog(false)}>Cancel</button><button onClick={()=>{setDialog(false);setActive(true)}}>Confirm</button></div></div></div>}</>;
+ case "Accordion":return <div className="showcase-accordion"><button onClick={()=>setExpanded(!expanded)}>About this component <ChevronRight size={16}/></button>{expanded&&<p>Accordions keep supporting information available without taking permanent space.</p>}</div>;
+ case "Toast":return <button className="showcase-secondary" onClick={()=>setActive(true)}>Show notification {active&&<span className="showcase-toast"><Check size={16}/> Changes saved</span>}</button>;
+ case "Date Reel":return <label className="showcase-field"><span>Select date</span><input type="date" value={date} onChange={e=>setDate(e.target.value)}/></label>;
+ case "Sweep":return <button className={active?"showcase-sweep active":"showcase-sweep"} onClick={()=>setActive(!active)}><span>{active?"Sweep complete":"Run sweep"}</span><i/></button>;
+ default:return null;}})();
+ return <div className="component-preview"><div className="component-preview-heading"><span>LIVE PREVIEW</span><p>{componentLibrary.find(item=>item.name===name)?.description}</p></div><div className="component-preview-stage">{control}</div><div className="component-preview-foot"><span>INTERACTIVE COMPONENT</span><span>ESSENTIAL CORE</span></div></div>;
+}
+
 function SettingsScreen({ theme, notifications, onNotificationsChange, onOpenProfile, onDetailChange }: {
   theme: Theme; notifications: boolean;
   onNotificationsChange: (enabled: boolean) => void; onOpenProfile: () => void;
   onDetailChange: (isOpen: boolean) => void;
 }) {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedComponent, setSelectedComponent] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [customDemoOn, setCustomDemoOn] = useState(false);
 
@@ -387,6 +503,7 @@ function SettingsScreen({ theme, notifications, onNotificationsChange, onOpenPro
     return () => onDetailChange(false);
   }, [selectedCategory, onDetailChange]);
   const categories = [
+    { title: "Components", description: "Interactive previews of the Essential UI library", icon: Grid2X2 },
     { title: "General", description: "Core preferences and behaviour", icon: Settings2 },
     { title: "Workspace", description: "Personal workspace", icon: BriefcaseBusiness },
     { title: "Appearance", description: "Visual preferences and display", icon: Palette },
@@ -407,14 +524,14 @@ function SettingsScreen({ theme, notifications, onNotificationsChange, onOpenPro
   return (
     <div className="page settings-page core-settings-page nothing-settings-page">
       <header className="nothing-settings-top">
-        {selected ? <button className="nothing-settings-back" onClick={() => setSelectedCategory(null)} aria-label="Back to settings"><ArrowLeft size={22} /></button> : <span />}
+        {selected ? <button className="nothing-settings-back" onClick={() => selectedComponent ? setSelectedComponent(null) : setSelectedCategory(null)} aria-label={selectedComponent ? "Back to components" : "Back to settings"}><ArrowLeft size={22} /></button> : <span />}
         <button className="nothing-settings-avatar" onClick={onOpenProfile} aria-label="Open account profile"><span>A</span></button>
       </header>
       {selected ? <>
-        <h1 className="nothing-settings-title">{selected.title}</h1>
+        <h1 className="nothing-settings-title">{selectedComponent ?? selected.title}</h1>
         {selected.title === "Toggle" && <p className="nothing-settings-subtitle">The white capsule smoothly slides between the left and right sides of the green track.</p>}
         <section className="nothing-settings-group nothing-settings-detail">
-          {selected.title === "Toggle" ? <div className="toggle-demo-list">
+          {selected.title === "Components" && !selectedComponent ? <ComponentLibrary onSelect={setSelectedComponent} /> : selected.title === "Components" && selectedComponent ? <ComponentPreview name={selectedComponent} /> : selected.title === "Toggle" ? <div className="toggle-demo-list">
             <div className="toggle-demo-intro"><strong>Liquid Glass Toggle</strong><p>A glossy liquid-glass switch with a soft, elastic lens.</p></div>
             <div className="nothing-settings-row liquid-toggle-setting-row">
               <span className="nothing-settings-icon"><Sparkles size={22} /></span>
