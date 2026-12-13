@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type TouchEvent, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import {
   ArrowLeft, ArrowUpRight, Bell, BookOpen, BriefcaseBusiness, Check, ChevronRight, CircleHelp,
-  Command, Feather, Grid2X2, Home, Layers3, Moon, MoreHorizontal,
+  Command, Copy, Feather, Grid2X2, Home, Layers3, Moon, MoreHorizontal,
   Palette, Search, Settings2, ShieldCheck, Sparkles, Sun, UserRound,
   Accessibility, Languages, Info, SlidersHorizontal, MousePointer2, ListChecks, TextCursorInput
 } from "lucide-react";
@@ -450,6 +450,18 @@ function ComponentPreview({ name }: { name: string }) {
  case "Date Reel":return <label className="showcase-field"><span>Select date</span><input type="date" value={date} onChange={e=>setDate(e.target.value)}/></label>;
  case "Sweep":return <button className={active?"showcase-sweep active":"showcase-sweep"} onClick={()=>setActive(!active)}><span>{active?"Sweep complete":"Run sweep"}</span><i/></button>;
  default:return null;}})();
+ const [copied,setCopied]=useState(false);
+ const sliderSource="import { useState } from 'react'\nimport { RangeSlider } from '@/components/liquid-glass/controls/RangeSlider'\n\nexport default function Demo() {\n  const [brightness, setBrightness] = useState(40)\n\n  return (\n    <div className=\"w-full max-w-sm\">\n      <RangeSlider\n        label=\"Brightness\"\n        value={brightness}\n        onChange={setBrightness}\n        startIcon=\"moon\"\n        endIcon=\"sun\"\n      />\n    </div>\n  )\n}";
+ const copySliderSource=async()=>{try{await navigator.clipboard.writeText(sliderSource);setCopied(true);window.setTimeout(()=>setCopied(false),1600);}catch{setCopied(false);}};
+ if(name==="Slider") return <div className="component-preview slider-component-preview">
+   <div className="component-preview-heading"><span>LIVE PREVIEW</span><p>{componentLibrary.find(item=>item.name===name)?.description}</p></div>
+   <div className="component-preview-stage">{control}</div>
+   <section className="slider-source-section">
+     <div className="slider-source-heading"><div><span>SOURCE CODE</span><small>React · TSX</small></div><button type="button" className="slider-copy-button" onClick={copySliderSource}><Copy size={14}/>{copied?"Copied":"Copy code"}</button></div>
+     <pre className="slider-source-code"><code>{sliderSource}</code></pre>
+   </section>
+   <div className="component-preview-foot"><span>INTERACTIVE COMPONENT</span><span>ESSENTIAL CORE</span></div>
+ </div>;
  return <div className="component-preview"><div className="component-preview-heading"><span>LIVE PREVIEW</span><p>{componentLibrary.find(item=>item.name===name)?.description}</p></div><div className="component-preview-stage">{control}</div><div className="component-preview-foot"><span>INTERACTIVE COMPONENT</span><span>ESSENTIAL CORE</span></div></div>;
 }
 
