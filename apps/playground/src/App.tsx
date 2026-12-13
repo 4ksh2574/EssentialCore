@@ -419,8 +419,14 @@ const componentLibrary = [
   }
 ];
 function ComponentLibrary({ onSelect }: { onSelect: (name: string) => void }) { return <div className="component-library-list"><div className="component-library-intro"><strong>Essential components</strong><p>Each component has one clear purpose. Open one to try its live preview.</p></div>{componentLibrary.map(({ name, description }, index) => <button className="nothing-settings-row" key={name} onClick={() => onSelect(name)}><span className="component-index">{String(index + 1).padStart(2, "0")}</span><span className="nothing-settings-copy"><strong>{name}</strong><small>{description}</small></span><ChevronRight size={19} className="nothing-settings-chevron" /></button>)}</div>; }
+function RangeSlider({ label, value, onChange, startIcon, endIcon }: { label: string; value: number; onChange: (value: number) => void; startIcon: "moon" | "sun"; endIcon: "moon" | "sun" }) {
+ const StartIcon = startIcon === "moon" ? Moon : Sun;
+ const EndIcon = endIcon === "sun" ? Sun : Moon;
+ return <div className="range-slider-demo"><div className="range-slider-heading"><strong>{label}</strong><span>{value}</span></div><div className="range-slider-control"><StartIcon size={17}/><input aria-label={label} type="range" min="0" max="100" value={value} onChange={event=>onChange(Number(event.target.value))}/><EndIcon size={17}/></div></div>;
+}
+
 function ComponentPreview({ name }: { name: string }) {
- const [active,setActive]=useState(false),[value,setValue]=useState(42),[choice,setChoice]=useState("Overview"),[text,setText]=useState(""),[dialog,setDialog]=useState(false),[checked,setChecked]=useState(false),[expanded,setExpanded]=useState(false),[menuOpen,setMenuOpen]=useState(false),[date,setDate]=useState("2026-12-13");
+ const [active,setActive]=useState(false),[value,setValue]=useState(42),[brightness,setBrightness]=useState(40),[choice,setChoice]=useState("Overview"),[text,setText]=useState(""),[dialog,setDialog]=useState(false),[checked,setChecked]=useState(false),[expanded,setExpanded]=useState(false),[menuOpen,setMenuOpen]=useState(false),[date,setDate]=useState("2026-12-13");
  const control=(()=>{switch(name){
  case "Button":return <button className="showcase-primary" onClick={()=>setActive(!active)}>{active?"Completed":"Continue"} <ChevronRight size={16}/></button>;
  case "Action Button":return <button className="showcase-icon-action" onClick={()=>setActive(!active)}><Check size={19}/><span>{active?"Saved":"Save"}</span></button>;
@@ -428,11 +434,11 @@ function ComponentPreview({ name }: { name: string }) {
  case "Badge":return <div className="showcase-badge-row"><span className="showcase-badge">IN PROGRESS</span><span className="showcase-badge subtle">v0.1.0</span></div>;
  case "Slide to Confirm":return <label className="showcase-field"><span>Slide to confirm · {value}%</span><input type="range" min="0" max="100" value={value} onChange={e=>setValue(+e.target.value)}/><small>{value>=95?"Confirmed":"Move the slider to continue"}</small></label>;
  case "Card":return <button className="showcase-card" onClick={()=>setActive(!active)}><span className="showcase-card-mark"><Layers3 size={20}/></span><strong>{active?"Selected card":"Essential Core"}</strong><small>One Core. Infinite Possibilities.</small></button>;
- case "Slider":return <label className="showcase-field"><span>Brightness <b>{value}%</b></span><input type="range" min="0" max="100" value={value} onChange={e=>setValue(+e.target.value)}/></label>;
+ case "Slider":return <RangeSlider label="Brightness" value={brightness} onChange={setBrightness} startIcon="moon" endIcon="sun"/>;
  case "Switch":return <button className={active?"showcase-switch on":"showcase-switch"} onClick={()=>setActive(!active)} role="switch" aria-checked={active}><i/></button>;
  case "Checkbox":return <label className="showcase-check"><input type="checkbox" checked={checked} onChange={e=>setChecked(e.target.checked)}/> Enable component previews</label>;
  case "Select":return <label className="showcase-field"><span>Choose a mode</span><select value={choice} onChange={e=>setChoice(e.target.value)}><option>Overview</option><option>Comfort</option><option>Compact</option></select></label>;
- case "Button Group":return <div className="showcase-tabs">{["Day","Week","Month"].map(x=><button className={choice===x?"active":""} onClick={()=>setChoice(x)} key={x}>{x}</button>)}</div>;
+ case "Button Group":return <div className="showcase-command-group"><button onClick={()=>setValue(v=>Math.max(0,v-1))}>−</button><span>{value} items</span><button onClick={()=>setValue(v=>v+1)}>+</button></div>;
  case "Dropdown Menu":return <div className="showcase-menu-wrap"><button className="showcase-secondary" onClick={()=>setMenuOpen(!menuOpen)}>More actions <ChevronRight size={15}/></button>{menuOpen&&<div className="showcase-menu"><button onClick={()=>setActive(true)}>Duplicate</button><button onClick={()=>setActive(false)}>Archive</button></div>}</div>;
  case "Popover":return <div className="showcase-menu-wrap"><button className="showcase-secondary" onClick={()=>setMenuOpen(!menuOpen)}>What is this? <Info size={15}/></button>{menuOpen&&<div className="showcase-popover">A small contextual explanation, shown without leaving the current page.</div>}</div>;
  case "Menu":return <div className="showcase-menu"><button onClick={()=>setChoice("Profile")}>Profile</button><button onClick={()=>setChoice("Preferences")}>Preferences</button><button onClick={()=>setChoice("Help")}>Help</button><small>Selected: {choice}</small></div>;
