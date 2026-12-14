@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type TouchEvent, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { RangeSlider } from "@/components/liquid-glass/controls/RangeSlider";
 import {
   ArrowLeft, ArrowUpRight, Bell, BookOpen, BriefcaseBusiness, Check, ChevronRight, CircleHelp,
   Command, Copy, Feather, Grid2X2, Home, Layers3, Moon, MoreHorizontal,
@@ -419,12 +420,6 @@ const componentLibrary = [
   }
 ];
 function ComponentLibrary({ onSelect }: { onSelect: (name: string) => void }) { return <div className="component-library-list"><div className="component-library-intro"><strong>Essential components</strong><p>Each component has one clear purpose. Open one to try its live preview.</p></div>{componentLibrary.map(({ name, description }, index) => <button className="nothing-settings-row" key={name} onClick={() => onSelect(name)}><span className="component-index">{String(index + 1).padStart(2, "0")}</span><span className="nothing-settings-copy"><strong>{name}</strong><small>{description}</small></span><ChevronRight size={19} className="nothing-settings-chevron" /></button>)}</div>; }
-function RangeSlider({ label, value, onChange, startIcon, endIcon }: { label: string; value: number; onChange: (value: number) => void; startIcon: "moon" | "sun"; endIcon: "moon" | "sun" }) {
- const StartIcon = startIcon === "moon" ? Moon : Sun;
- const EndIcon = endIcon === "sun" ? Sun : Moon;
- return <div className="range-slider-demo"><div className="range-slider-heading"><strong>{label}</strong><span>{value}</span></div><div className="range-slider-control"><StartIcon size={17}/><input aria-label={label} type="range" min="0" max="100" value={value} onChange={event=>onChange(Number(event.target.value))}/><EndIcon size={17}/></div></div>;
-}
-
 function ComponentPreview({ name }: { name: string }) {
  const [active,setActive]=useState(false),[value,setValue]=useState(42),[brightness,setBrightness]=useState(40),[choice,setChoice]=useState("Overview"),[text,setText]=useState(""),[dialog,setDialog]=useState(false),[checked,setChecked]=useState(false),[expanded,setExpanded]=useState(false),[menuOpen,setMenuOpen]=useState(false),[date,setDate]=useState("2026-12-13");
  const control=(()=>{switch(name){
