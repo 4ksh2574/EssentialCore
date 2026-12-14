@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Moon, Sun } from "lucide-react";
 
 export type RangeSliderProps = {
@@ -32,7 +33,7 @@ export function RangeSlider({
           min={0}
           max={100}
           value={value}
-          style={{ "--slider-progress": `${value}%` } as React.CSSProperties}
+          style={{ "--slider-progress": `${value}%` } as CSSProperties}
           onChange={(event) => onChange(Number(event.target.value))}
         />
         <EndIcon size={17} aria-hidden="true" />
